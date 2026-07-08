@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* ADR-004 + ADR-007: Tailwind v4 (CSS-first config) with class-based dark mode.
+   Tailwind v4 defaults to the `media` strategy; this custom variant makes the
+   `dark:` utilities respond to a `.dark` class on <html> so the manual theme
+   toggle works as specified in §4.6. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ADR-012: slate neutrals + indigo accent. Manifest colors mirror these. */
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f8fafc; /* slate-50 (manifest background_color) */
+  color: #0f172a; /* slate-900 */
+}
+.dark body {
+  background-color: #020617; /* slate-950 */
+  color: #e2e8f0; /* slate-200 */
+}

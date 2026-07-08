@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Maskable: full-bleed background + safe-zone (inner 80%) content. -->
+  <rect width="512" height="512" fill="#0f172a"/>
+  <path d="M256 350l-66-66 32-32 34 34 100-100 32 32z" fill="#4f46e5"/>
+</svg>
