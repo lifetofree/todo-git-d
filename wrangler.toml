@@ -1,7 +1,7 @@
 # Cloudflare Pages Functions config (ADR-018: same-origin static + Worker API).
 # `database_id` is a placeholder — see README.md "One-time setup" to replace it.
 name = "todo-git-d"
-compatibility_date = "2024-11-01"
+compatibility_date = "2026-07-09"
 pages_build_output_dir = "dist"
 
 [[d1_databases]]
