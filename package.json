@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name todo-r",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name todo-git-d",
     "db:migrate:local": "wrangler d1 migrations apply todo-r-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply todo-r-db --remote"
   },
@@ -36,6 +36,8 @@
     "@typescript-eslint/parser": "^8.13.0",
     "@vitejs/plugin-react": "^4.3.3",
     "eslint": "^9.14.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^15.11.0",
     "jsdom": "^25.0.1",
     "sharp": "^0.33.5",

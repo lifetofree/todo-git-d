@@ -4,9 +4,10 @@
 > This file tracks sprint progress against that spec.
 
 ## Constraint (this pass)
-**Code + config only.** No real Cloudflare resource creation or deployment in this pass.
-`wrangler.toml` ships with a placeholder `database_id`; the owner runs the one-time setup
-(documented in [`README.md`](./README.md)) and deploys.
+**Deploy config prepared.** No real Cloudflare resource creation or deployment was run locally.
+`wrangler.toml` ships with a placeholder `database_id`; the owner must create the D1 database,
+replace the placeholder, set GitHub `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets,
+and push to `main` to deploy.
 
 ---
 
@@ -20,14 +21,15 @@
 | 4 | Frontend (React + Vite + TS + Tailwind v4) | ✅ Done | [`src/`](./src/) — `lib/`, `hooks/`, `components/`, `App.tsx`, `main.tsx`, `styles.css`. |
 | 5 | PWA assets + build tooling | ✅ Done | [`scripts/render-icons.mjs`](./scripts/render-icons.mjs) (sharp, `prebuild`), source SVGs, manifest via `vite-plugin-pwa` in [`vite.config.ts`](./vite.config.ts). |
 | 6 | QA — Vitest suite + smoke harness | ✅ Done | [`src/test/*`](./src/test/) (taskShape, storage, sync, auth, App, pwa), [`scripts/test-worker.mjs`](./scripts/test-worker.mjs). |
-| 7 | DevOps — CI/CD | ✅ Done | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (typecheck/test/smoke/build; no deploy step). |
+| 7 | DevOps — CI/CD | ✅ Done | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) now verifies PRs and deploys `main` to Cloudflare Pages after D1 migrations. |
 | 8 | Docs | ✅ Done | [`README.md`](./README.md), [`CHANGELOG.md`](./CHANGELOG.md). |
-| 9 | Verification | ✅ Done | All four gates green locally: `typecheck` 0 errors, `test` 82/82, smoke 9/9, `build` produces `dist/`. Owner still runs one-time Cloudflare setup (README) before first deploy. |
+| 9 | Verification | ✅ Done | Gates green locally: `lint`, `typecheck`, `test` 82/82, smoke 9/9, `build` produces `dist/`. Owner still replaces `database_id` and configures GitHub/Cloudflare secrets before first deploy. |
 
 ---
 
 ## Verification gates (must be green before "Done")
 - `npm install` — install deps (first time only). ✅
+- `npm run lint` — ESLint, 0 errors. ✅
 - `npm run typecheck` — TS strict, 0 errors. ✅
 - `npm run test` — all Vitest suites pass. ✅ (82/82)
 - `node scripts/test-worker.mjs` — smoke harness passes. ✅ (9/9)
