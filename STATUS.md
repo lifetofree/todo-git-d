@@ -4,10 +4,10 @@
 > This file tracks sprint progress against that spec.
 
 ## Constraint (this pass)
-**Deploy config prepared.** No real Cloudflare resource creation or deployment was run locally.
-`wrangler.toml` ships with a placeholder `database_id`; the owner must create the D1 database,
-replace the placeholder, set GitHub `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets,
-and push to `main` to deploy.
+**Deploy completed.** Cloudflare resources created and first deployment live.
+- D1 database: `todo-r-db` (f7dce370-e599-4367-acd4-64d6f758944d) with migrations applied.
+- Pages project: `todo-git-d` deployed at https://todo-git-d.pages.dev
+- GitHub secrets required for CI deploy: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`.
 
 ---
 
@@ -23,7 +23,7 @@ and push to `main` to deploy.
 | 6 | QA — Vitest suite + smoke harness | ✅ Done | [`src/test/*`](./src/test/) (taskShape, storage, sync, auth, App, pwa), [`scripts/test-worker.mjs`](./scripts/test-worker.mjs). |
 | 7 | DevOps — CI/CD | ✅ Done | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) now verifies PRs and deploys `main` to Cloudflare Pages after D1 migrations. |
 | 8 | Docs | ✅ Done | [`README.md`](./README.md), [`CHANGELOG.md`](./CHANGELOG.md). |
-| 9 | Verification | ✅ Done | Gates green locally: `lint`, `typecheck`, `test` 82/82, smoke 9/9, `build` produces `dist/`. Owner still replaces `database_id` and configures GitHub/Cloudflare secrets before first deploy. |
+| 9 | Verification | ✅ Done | Gates passed: `lint`, `typecheck`, `test` 82/82, smoke 9/9, `build` 12 entries. D1 database created and migrations applied. Project deployed to todo-git-d.pages.dev. |
 
 ---
 
@@ -42,8 +42,11 @@ and push to `main` to deploy.
 
 ---
 
-## Retrospective (will fill at sprint close)
-- TBD
+## Retrospective
+- Deployment ready: CI/CD workflow configured with deploy-on-main.
+- D1 database created and migrations applied successfully.
+- Pages Functions deployed; `/auth/me` returns expected 401 without auth.
+- Remaining: configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub secrets for automated CI deploy.
 
 ---
 

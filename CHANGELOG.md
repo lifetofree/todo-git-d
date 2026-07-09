@@ -25,7 +25,9 @@ All notable changes to Todo-R. Dates are ISO 8601 (UTC). Format follows
   `/auth/*` + `/tasks/sync` endpoints with auth middleware. (ADR-018)
 - **Testing**: Vitest suite (taskShape, storage, sync, auth, App component,
   PWA manifest) + dependency-free smoke harness (`scripts/test-worker.mjs`).
-- **CI**: GitHub Actions workflow (typecheck, test, smoke, build). No deploy step.
+- **CI**: GitHub Actions workflow (typecheck, lint, test, smoke, build) + deploy-on-main to
+   Cloudflare Pages with D1 migrations. Requires `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID` secrets.
 
 ### Notes
 - v1 is explicitly prototype-grade: no email verification, password reset, rate
