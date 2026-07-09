@@ -8,5 +8,5 @@ pages_build_output_dir = "dist"
 binding = "DB"
 database_name = "todo-r-db"
 # Replace with: npx wrangler d1 create todo-r-db  (then paste the printed id)
-database_id = "YOUR_D1_DATABASE_ID"
+database_id = "todo-worker"
 migrations_dir = "migrations"
